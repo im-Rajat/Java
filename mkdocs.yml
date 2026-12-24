@@ -89,6 +89,11 @@ markdown_extensions:          # Extra Markdown features the notes can use
 # Our own colour and layout tweaks: wider page, orange headings, tinted backgrounds, orange top
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/stylesheets/code-popup.css      # Popup that shows a code file
+
+# Click a .java link and the code opens in a popup (GitHub Pages would download the file instead)
+extra_javascript:
+  - assets/javascripts/code-popup.js
 
 # Website menu: tabs, and the pages inside each tab, in this order
 nav:
