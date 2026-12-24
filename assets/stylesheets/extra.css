@@ -1,0 +1,83 @@
+/* A wider page: the theme limits the whole site to 61rem, which is narrow on a big screen. */
+.md-grid {
+  max-width: min(79rem, calc(100vw - 4rem));   /* never wider than the window minus a small margin on each side */
+}
+
+/* ---------- Brand colour ---------- */
+
+/* The orange of the Java logo (#E76F00), a little darker for text so it is easy to read.
+   The lighter orange is for dark mode. */
+[data-md-color-primary="orange"] {
+  --md-primary-fg-color:        #d96300;
+  --md-primary-fg-color--light: #ff9a40;
+  --md-primary-fg-color--dark:  #b25000;
+  --md-typeset-a-color:         #c25600;
+}
+[data-md-color-scheme="slate"][data-md-color-primary="orange"] {
+  --md-typeset-a-color:         #ff9a40;
+}
+
+/* ---------- Colours ---------- */
+
+/* Page headings and the selected page in the menu use the orange (primary) colour,
+   instead of white and amber. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--md-primary-fg-color);
+}
+.md-nav__link--active,
+.md-nav--primary .md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active code {
+  color: var(--md-primary-fg-color);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+}
+
+/* Light mode: very light warm-grey page instead of pure white, slightly darker code blocks */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color:           #fffaf5;
+  --md-default-bg-color--light:    #fffaf5b3;
+  --md-default-bg-color--lighter:  #fffaf54d;
+  --md-default-bg-color--lightest: #fffaf51f;
+  --md-code-bg-color:              #f8eee4;
+  --md-code-bg-color--light:       #f8eee4b3;
+  --md-code-bg-color--lighter:     #f8eee44d;
+}
+
+/* Dark mode: dark warm-grey instead of near-black (the number 14% is the lightness).
+   A lighter orange for text, so it is easy to read on dark. */
+[data-md-color-scheme="slate"] {
+  --md-hue: 25;
+  --md-default-bg-color:           hsla(var(--md-hue), 15%, 14%, 1);
+  --md-default-bg-color--light:    hsla(var(--md-hue), 15%, 14%, 0.54);
+  --md-default-bg-color--lighter:  hsla(var(--md-hue), 15%, 14%, 0.26);
+  --md-default-bg-color--lightest: hsla(var(--md-hue), 15%, 14%, 0.07);
+  --md-code-bg-color:              hsla(var(--md-hue), 18%, 19%, 1);
+  --md-code-bg-color--light:       hsla(var(--md-hue), 18%, 19%, 0.9);
+  --md-code-bg-color--lighter:     hsla(var(--md-hue), 18%, 19%, 0.54);
+}
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4,
+[data-md-color-scheme="slate"] .md-typeset h5,
+[data-md-color-scheme="slate"] .md-typeset h6,
+[data-md-color-scheme="slate"] .md-nav__link--active,
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__item .md-nav__link--active {
+  color: var(--md-primary-fg-color--light);
+}
+
+/* ---------- Colour at the top ---------- */
+
+/* A orange stripe on top and a light orange tint in the header and the tabs */
+.md-header {
+  border-top: 4px solid var(--md-primary-fg-color);
+  background-image: linear-gradient(to bottom,
+      color-mix(in srgb, var(--md-primary-fg-color) 14%, transparent), transparent);
+}
+.md-tabs {
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 6%, transparent);
+}
