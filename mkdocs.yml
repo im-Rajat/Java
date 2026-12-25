@@ -91,7 +91,7 @@ extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/code-popup.css      # Popup that shows a code file
 
-# Click a .java link and the code opens in a popup (GitHub Pages would download the file instead)
+# Click a link to a code file and the code opens in a popup (GitHub Pages would download many file types instead)
 extra_javascript:
   - assets/javascripts/code-popup.js
 
